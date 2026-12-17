@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    touch-action: manipulation;
+    text-rendering: optimizeLegibility;
+  }
+
+  section[id] {
+    scroll-margin-top: 82px;
+  }
+
+  /* Accessible visible keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid #9A7444;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #C9A472;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Organic subtle breathing animation on circular brand emblem */
+@keyframes gentle-breathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-gentle-breathe {
+  animation: gentle-breathe 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Discreet diagonal shimmer for primary WhatsApp CTA (transform-only 60fps) */
+@keyframes cta-shimmer {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+  38%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.cta-shimmer-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.cta-shimmer-beam::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  animation: cta-shimmer 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Pure CSS 60fps Border Beam strictly for the 4 featured service cards */
+@keyframes border-beam-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.border-beam-frame {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.border-beam-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 235deg,
+    rgba(179, 139, 89, 0.35) 275deg,
+    #9A7444 322deg,
+    #DFBE8F 348deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 8s linear infinite;
+  will-change: transform;
+}
+
+.dark .border-beam-spinner {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 235deg,
+    rgba(201, 164, 114, 0.3) 275deg,
+    #C9A472 322deg,
+    #F3DCBA 348deg,
+    transparent 360deg
+  );
+}
+
+/* Soft pulse for floating WhatsApp button every 4s (transform + opacity only) */
+@keyframes soft-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  55% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.whatsapp-soft-pulse {
+  animation: soft-pulse 4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Stagger Scroll Reveal (compositor-only opacity + translateY) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition-property: opacity, transform;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Chat popover open transition (origin-bottom-right, opacity + transform only) */
+@keyframes chat-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-chat-enter {
+  animation: chat-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-gentle-breathe,
+  .cta-shimmer-beam::after,
+  .border-beam-spinner,
+  .whatsapp-soft-pulse,
+  .animate-chat-enter {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

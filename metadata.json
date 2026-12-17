@@ -1,0 +1,6 @@
+{
+  "name": "Clínica de Beleza Luana Almeida",
+  "description": "Especialistas em olhar em Jaboatão dos Guararapes. Design de Sobrancelhas, Extensão de Cílios, Micropigmentação, Depilação, Estetacosmetologia e Cursos com Luana Almeida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
